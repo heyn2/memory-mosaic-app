@@ -10,6 +10,7 @@ import { Avi } from "@/components/shared/Avi";
 import { ImageWithFallback } from "@/components/shared/ImageWithFallback";
 import { useApp } from "@/context/AppContext";
 import { MEMBERS } from "@/data/mock";
+import { formatSubmittedTime } from "@/lib/date";
 
 interface TodayScreenProps {
   onGoRecord: () => void;
@@ -23,9 +24,9 @@ export function TodayScreen({ onGoRecord, onGoGroup }: TodayScreenProps) {
     formattedDate,
     countdownLabel,
     friendStatuses,
-    doneFriendCount,
     hasSubmittedToday,
     todaySubmission,
+    expectedRecordCount,
   } = useApp();
 
   const otherMemberCount = MEMBERS.length - 1;
@@ -87,7 +88,7 @@ export function TodayScreen({ onGoRecord, onGoGroup }: TodayScreenProps) {
             <h2 className="text-4xl font-black text-foreground leading-none">
               {todayHero.name}
             </h2>
-            <p className="text-sm text-foreground/50 mt-1.5">
+            <p className="text-sm text-foreground/70 mt-1.5">
               오늘 하루를 기록해줘요
             </p>
           </div>
@@ -113,7 +114,7 @@ export function TodayScreen({ onGoRecord, onGoGroup }: TodayScreenProps) {
             친구들의 기록
           </h3>
           <span className="text-xs text-muted-foreground bg-secondary rounded-full px-2.5 py-1 font-bold">
-            {doneFriendCount + (hasSubmittedToday ? 1 : 0)}/{otherMemberCount}명
+            {expectedRecordCount}/{otherMemberCount}명
             완료
           </span>
         </div>
@@ -163,11 +164,7 @@ export function TodayScreen({ onGoRecord, onGoGroup }: TodayScreenProps) {
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">
                   {todaySubmission
-                    ? new Intl.DateTimeFormat("ko-KR", {
-                        hour: "numeric",
-                        minute: "2-digit",
-                        hour12: true,
-                      }).format(new Date(todaySubmission.submittedAt))
+                    ? formatSubmittedTime(todaySubmission.submittedAt)
                     : null}
                 </span>
                 <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center">

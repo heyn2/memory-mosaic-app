@@ -1,6 +1,6 @@
 import { MEMBERS } from "@/data/mock";
 import type { DevOverrides, DevPresetId } from "@/types/dev";
-import type { RecordType, UserSubmission } from "@/types";
+import type { UserSubmission } from "@/types";
 
 export const DEFAULT_DEV_OVERRIDES: DevOverrides = {
   personaId: null,
@@ -141,4 +141,3 @@ export function getHeroOptions() {
   ];
 }
 
-export type { RecordType };

@@ -4,7 +4,6 @@ import type { Member, MosaicTile, UserSubmission } from "@/types";
 const TEXT_BACKGROUNDS = ["#FFE4EC", "#EAF0FF", "#E8F5E9", "#FFF3E0"];
 
 export function buildMosaicTiles(
-  _hero: Member,
   userSubmission: UserSubmission | null,
   me: Member,
 ): MosaicTile[] {
@@ -26,8 +25,8 @@ export function buildMosaicTiles(
       memberId: me.id,
       type: userSubmission.type,
       content: userSubmission.content,
-      colSpan: userSubmission.type === "photo" ? 2 : 2,
-      rowSpan: userSubmission.type === "photo" ? 2 : 2,
+      colSpan: 2,
+      rowSpan: 2,
       bgColor: userSubmission.type === "text" ? "#EAF0FF" : undefined,
     });
   }

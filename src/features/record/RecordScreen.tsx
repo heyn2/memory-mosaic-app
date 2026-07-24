@@ -2,8 +2,9 @@ import { useRef, useState } from "react";
 import { Camera, Check, Send, Type, X } from "lucide-react";
 import { Avi } from "@/components/shared/Avi";
 import { ImageWithFallback } from "@/components/shared/ImageWithFallback";
-import { formatSubmittedTime, useApp } from "@/context/AppContext";
+import { useApp } from "@/context/AppContext";
 import { MAX_PHOTO_BYTES, MAX_TEXT_LENGTH } from "@/data/mock";
+import { formatSubmittedTime } from "@/lib/date";
 import { readFileAsDataUrl } from "@/lib/media";
 
 export function RecordScreen() {

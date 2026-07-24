@@ -58,7 +58,7 @@ export function MosaicGrid({ tiles, getMember }: MosaicGridProps) {
             </p>
             <div className="flex items-center gap-1.5">
               <Avi member={member} size={18} />
-              <span className="text-[11px] text-foreground/50">
+              <span className="text-[11px] text-foreground/70">
                 {member.name}
               </span>
             </div>

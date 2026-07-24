@@ -13,15 +13,21 @@ export default function App() {
   return (
     <>
       <PhoneFrame tab={tab} onTabChange={setTab}>
-        {tab === "today" && (
+        <div hidden={tab !== "today"} className="h-full">
           <TodayScreen
             onGoRecord={() => setTab("record")}
             onGoGroup={() => setTab("group")}
           />
-        )}
-        {tab === "record" && <RecordScreen />}
-        {tab === "reveal" && <RevealScreen />}
-        {tab === "group" && <GroupScreen />}
+        </div>
+        <div hidden={tab !== "record"} className="h-full">
+          <RecordScreen />
+        </div>
+        <div hidden={tab !== "reveal"} className="h-full">
+          <RevealScreen />
+        </div>
+        <div hidden={tab !== "group"} className="h-full">
+          <GroupScreen />
+        </div>
       </PhoneFrame>
 
       <DevPanel onNavigateTab={setTab} />

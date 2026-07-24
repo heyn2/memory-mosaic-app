@@ -63,7 +63,8 @@ export function GroupScreen() {
         <h3 className="font-black text-foreground text-[15px] mb-3">
           이번 주 주인공
         </h3>
-        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+        <div className="relative -mx-1">
+        <div className="flex gap-2 overflow-x-auto pb-1 px-1">
           {weekSchedule.map(({ day, member: m, isToday }) => (
             <div
               key={day}
@@ -117,6 +118,11 @@ export function GroupScreen() {
               )}
             </div>
           ))}
+          </div>
+          <div
+            className="pointer-events-none absolute right-0 top-0 bottom-1 w-8 bg-gradient-to-l from-background to-transparent"
+            aria-hidden="true"
+          />
         </div>
       </div>
 

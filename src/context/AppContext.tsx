@@ -18,12 +18,7 @@ import {
   getRevealTime,
   isRevealed,
 } from "@/lib/countdown";
-import {
-  formatKoreanDate,
-  formatShortDate,
-  formatSubmittedTime,
-  toDateKey,
-} from "@/lib/date";
+import { formatKoreanDate, formatShortDate, toDateKey } from "@/lib/date";
 import {
   applyDevPreset,
   buildDevSubmission,
@@ -217,8 +212,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [now, persisted, devOverrides.streakOverride]);
 
   const mosaicTiles = useMemo(
-    () => buildMosaicTiles(todayHero, todaySubmission, me),
-    [todayHero, todaySubmission, me],
+    () => buildMosaicTiles(todaySubmission, me),
+    [todaySubmission, me],
   );
 
   const setOverride = useCallback(
@@ -362,4 +357,3 @@ export function useDev(): DevControls {
   return dev;
 }
 
-export { formatSubmittedTime };
